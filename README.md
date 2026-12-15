@@ -2,6 +2,8 @@
 
 REST API dan web untuk berbagi itinerary perjalanan. Pengguna bisa mencari rute, menyalinnya menjadi milik sendiri, lalu check-in di tiap tempat walau sedang tanpa sinyal.
 
+**Coba langsung:** [rutekita-five.vercel.app](https://rutekita-five.vercel.app). Dokumentasi API: [rutekita-five.vercel.app/docs.html](https://rutekita-five.vercel.app/docs.html).
+
 ![Tampilan Rutekita](docs/tampilan.png)
 
 **Teknologi:** Node.js 22, Express 5, PostgreSQL, Zod, JWT. Web memakai JavaScript tanpa framework.
