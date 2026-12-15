@@ -1,0 +1,108 @@
+/* Bahasa visual diambil dari jalan raya: papan penunjuk hijau, aspal, marka putih,
+   dan patok kilometer berkepala kuning. Font Overpass turunan huruf rambu jalan. */
+@font-face { font-family: Overpass; src: url(/fonts/overpass.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --sign: #00664a; --sign-deep: #004f39; --post: #ffc72c; --asphalt: #30363a;
+  --edge: max(clamp(1rem, 3vw, 2.5rem), (100vw - 84rem) / 2);
+  --ink: #1d2422; --soft: #56625d; --field: #e6ece8; --line: #bfcac4; --white: #fff; --stop: #b3261e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--field); color: var(--ink); font: 400 1rem/1.5 Overpass, "Highway Gothic", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--sign); }
+:focus-visible { outline: 3px solid var(--post); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--white); padding: .5rem 1rem; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem var(--edge); }
+.brand { font-weight: 900; font-size: 1.5rem; letter-spacing: -.02em; color: var(--sign); text-decoration: none; }
+nav { display: flex; align-items: center; gap: 1.1rem; }
+nav a, .link { background: none; border: 0; padding: .35rem 0; color: var(--sign); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+nav a[aria-current] { text-decoration-thickness: 3px; }
+.queue { background: var(--post); padding: .5rem var(--edge); font-weight: 700; }
+
+.layout { display: grid; grid-template-columns: minmax(19rem, 25rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); padding: .5rem var(--edge) 3rem; }
+h1 { font-size: clamp(2rem, 3vw, 2.5rem); text-wrap: balance; line-height: 1.02; font-weight: 900; letter-spacing: -.03em; margin-bottom: 1.25rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+.field { display: grid; gap: .25rem; flex: 1 1 7rem; }
+.field.grow { flex-basis: 100%; }
+.field span { font-size: .875rem; font-weight: 700; }
+.field input, .field select { width: 100%; height: 2.75rem; padding: .25rem .75rem 0; background: var(--white); border: 2px solid var(--line); border-radius: 4px; }
+.field select { appearance: none; padding-right: 2.25rem; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231d2422' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .8rem center / .75rem; }
+.field input:hover, .field select:hover { border-color: var(--soft); }
+.field small { color: var(--stop); font-weight: 600; }
+.field small:empty { display: none; }
+
+.list li + li { border-top: 2px solid var(--line); }
+.list a { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .95rem .9rem .8rem; color: inherit; text-decoration: none; border-radius: 6px; }
+.list a:hover { background: #d8e1dc; }
+.list a[aria-current] { background: var(--sign); color: var(--white); }
+.list strong { font-size: 1.125rem; line-height: 1.2; }
+.list .km { font-weight: 900; font-size: 1.125rem; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list .meta { grid-column: 1 / -1; color: var(--soft); font-size: .9375rem; }
+.list a[aria-current] .meta { color: #cfe6dc; }
+.list .empty { padding: 1rem 0; }
+#more { margin-top: 1rem; width: 100%; }
+
+.btn { min-height: 2.75rem; padding: .3rem 1.1rem 0; border: 2px solid transparent; border-radius: 4px; background: var(--post); color: var(--ink); font-weight: 800; cursor: pointer; }
+.btn:hover { background: #ffd65c; }
+.btn:disabled { opacity: .55; cursor: wait; }
+.btn.quiet { background: transparent; border-color: currentColor; color: inherit; }
+.btn.quiet:hover { background: rgb(0 0 0 / .07); }
+.btn.danger { background: var(--stop); color: var(--white); }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Papan penunjuk */
+.board { background: var(--sign); color: var(--white); border-radius: 14px; padding: 6px; }
+.board-in { border: 3px solid var(--white); border-radius: 9px; padding: clamp(1.1rem, 3vw, 2rem); display: grid; gap: .75rem; }
+.board h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.03; font-weight: 800; letter-spacing: -.02em; max-width: 18ch; }
+.board p { max-width: 52ch; }
+.facts { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; font-weight: 700; }
+.board .row { margin-top: .5rem; }
+.board .btn.quiet:hover { background: var(--sign-deep); }
+.legs { width: 3.25rem; height: 1.75rem; margin: 0 auto; display: flex; justify-content: space-between; }
+.legs::before, .legs::after { content: ""; width: .5rem; background: #8a9691; }
+
+/* Jalan: jarak antar patok mengikuti jarak sebenarnya */
+.road { position: relative; padding: 1.75rem 0 2.5rem; }
+.road::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4.5rem; background: var(--asphalt); border-radius: 6px 6px 0 0; }
+.road::after { content: ""; position: absolute; top: .75rem; bottom: 0; left: 2.1rem; width: .3rem; background: repeating-linear-gradient(var(--white) 0 1.4rem, transparent 1.4rem 2.6rem); }
+.day { position: relative; z-index: 1; margin: 0 0 1rem 6.25rem; font-size: 1.25rem; font-weight: 900; }
+.stop { position: relative; z-index: 1; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0 1.75rem; align-items: start; padding-bottom: var(--gap, 2rem); }
+.post { justify-self: center; width: 3.1rem; border-radius: 1.5rem 1.5rem 3px 3px; overflow: hidden; background: var(--white); text-align: center; line-height: 1; box-shadow: 0 0 0 3px var(--asphalt); }
+.post::before { content: ""; display: block; height: .95rem; background: var(--post); }
+.post b { display: block; padding: .5rem 0 .1rem; font-size: 1rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.post i { display: block; padding-bottom: .3rem; font-style: normal; font-size: .75rem; font-weight: 700; }
+.stop h3 { font-size: 1.25rem; line-height: 1.2; font-weight: 800; padding-top: .35rem; }
+.stop p { color: var(--soft); max-width: 46ch; }
+.stop .btn { margin-top: .6rem; background: var(--sign); color: var(--white); }
+.stop .btn:hover { background: var(--sign-deep); }
+.stop .done { margin-top: .5rem; color: var(--sign); font-weight: 800; }
+.stop.checked .post::before { background: var(--sign); }
+.leg { position: absolute; bottom: .35rem; left: 6.25rem; color: var(--soft); font-size: .9375rem; }
+.notice { padding: 2rem 0; max-width: 40ch; display: grid; gap: 1rem; justify-items: start; }
+
+.foot { border-top: 2px solid var(--line); padding: 1.25rem var(--edge) 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; color: var(--soft); font-size: .9375rem; }
+dialog { width: min(26rem, calc(100vw - 2rem)); border: 0; border-radius: 10px; padding: 1.75rem; color: var(--ink); }
+dialog::backdrop { background: rgb(29 36 34 / .6); }
+dialog form { display: grid; gap: 1rem; }
+dialog h2 { font-size: 1.75rem; line-height: 1.1; font-weight: 900; }
+.form-error { color: var(--stop); font-weight: 700; }
+.form-error:empty { display: none; }
+.link { justify-self: start; }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; background: var(--ink); color: var(--white); padding: .75rem 1.25rem .6rem; border-radius: 4px; font-weight: 700; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.toast.show { opacity: 1; visibility: visible; }
+
+.back { display: none; }
+@media (max-width: 56rem) {
+  .layout { display: block; }
+  .viewing .browse { display: none; }
+  body:not(.viewing) .detail { display: none; }
+  .back { display: inline-block; margin-bottom: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rutekita: salin rute, lalu jalan</title>
+  <meta name="description" content="Temukan itinerary di sekitar Yogyakarta, salin menjadi milikmu, dan check-in di tiap tempat walau tanpa sinyal.">
+  <meta name="theme-color" content="#00664a">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#detail">Lewati ke rute</a>
+  <header class="top">
+    <a class="brand" href="#/">Rutekita</a>
+    <nav id="nav" aria-label="Utama"></nav>
+  </header>
+  <p id="queue" class="queue" role="status" hidden></p>
+  <main class="layout">
+    <section class="browse" aria-labelledby="browse-title">
+      <h1 id="browse-title">Salin rute, lalu jalan</h1>
+      <form id="filters" class="filters" role="search">
+        <label class="field grow"><span>Cari judul atau wilayah</span>
+          <input name="q" type="search" maxlength="60" autocomplete="off" placeholder="Merapi, Sleman, pantai"></label>
+        <label class="field"><span>Lama</span>
+          <select name="maxDays"><option value="">Bebas</option><option value="1">1 hari</option><option value="2">Sampai 2 hari</option><option value="3">Sampai 3 hari</option></select></label>
+        <label class="field"><span>Urutkan</span>
+          <select name="sort"><option value="newest">Terbaru</option><option value="popular">Paling disukai</option></select></label>
+      </form>
+      <ul id="list" class="list"></ul>
+      <button id="more" class="btn quiet" type="button" hidden>Muat rute berikutnya</button>
+    </section>
+    <article id="detail" class="detail" tabindex="-1" aria-live="polite"></article>
+  </main>
+  <footer class="foot">
+    <p>Koordinat data contoh bersifat perkiraan. Jarak dihitung garis lurus, bukan jarak jalan.</p>
+    <p><a href="/docs.html">Dokumentasi API</a></p>
+  </footer>
+
+  <dialog id="account" aria-labelledby="account-title">
+    <form id="account-form" novalidate>
+      <h2 id="account-title">Masuk</h2>
+      <label class="field" id="name-field"><span>Nama</span><input name="name" autocomplete="name"><small></small></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"><small></small></label>
+      <label class="field"><span>Kata sandi</span><input name="password" type="password"><small></small></label>
+      <p class="form-error" role="alert"></p>
+      <div class="row"><button class="btn" type="submit">Masuk</button><button class="btn quiet" type="button" data-close>Batal</button></div>
+      <button class="link" type="button" id="switch-mode"></button>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Hapus rute ini?</h2>
+      <p>Rute dan semua check-in di dalamnya akan hilang dan tidak bisa dikembalikan.</p>
+      <div class="row"><button class="btn danger" value="yes">Hapus rute</button><button class="btn quiet" value="no">Simpan</button></div>
+    </form>
+  </dialog>
+  <p id="toast" class="toast" role="status"></p>
+  <noscript>Aktifkan JavaScript untuk memakai Rutekita.</noscript>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
