@@ -9,6 +9,12 @@
       "schedule": "0 1 * * *"
     }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/",
